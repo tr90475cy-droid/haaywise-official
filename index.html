@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>STREAM — Haywise Official | Afro-Fusion Anthem</title>
+  <!-- Google Fonts: stark contrast between mono and grotesk -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* MUSIC-FIRST NEON BRUTALIST THEME — high energy, Afro-fusion vibe */
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #111115;
+      --text-primary: #eef2ff;
+      --text-secondary: #a0a0c0;
+      --accent-neon: #0affb3;
+      --accent-magenta: #ff2d75;
+      --accent-gold: #ffcc00;
+      --border-thick: 3px solid var(--accent-neon);
+      --card-bg: #14141c;
+      --shadow-neon: 0 0 8px rgba(10, 255, 179, 0.4), 0 0 20px rgba(255, 45, 117, 0.2);
+      --transition-fast: 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    /* LIGHT MODE – warm paper, festival energy */
+    body.light {
+      --bg-primary: #fef8e7;
+      --bg-secondary: #ffffff;
+      --text-primary: #1e1b2c;
+      --text-secondary: #4a3f6e;
+      --accent-neon: #d65c2e;
+      --accent-magenta: #e63e6b;
+      --accent-gold: #f5a623;
+      --border-thick: 3px solid #d65c2e;
+      --card-bg: #ffffff;
+      --shadow-neon: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.4;
+      transition: background 0.3s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* header with music energy */
+    .header {
+      padding: 2rem 0;
+      border-bottom: var(--border-thick);
+      margin-bottom: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--accent-neon), var(--accent-gold), var(--accent-magenta));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-transform: uppercase;
+    }
+    .logo i {
+      background: none;
+      color: var(--accent-gold);
+      margin-right: 6px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 2rem;
+      font-family: 'Space Mono', monospace;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition-fast);
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav a:hover {
+      border-bottom-color: var(--accent-magenta);
+      color: var(--accent-neon);
+      transform: skew(-3deg);
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 2px solid var(--text-secondary);
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0.4rem 1rem;
+      border-radius: 0;
+      color: var(--text-primary);
+      transition: all 0.2s;
+      font-family: monospace;
+    }
+    .theme-toggle:hover {
+      background: var(--accent-magenta);
+      border-color: var(--accent-magenta);
+      color: var(--bg-primary);
+      box-shadow: var(--shadow-neon);
+    }
+
+    /* hero section – music single focused */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 3rem;
+      margin-bottom: 5rem;
+      align-items: center;
+    }
+    .hero-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: inline-block;
+      border-left: 4px solid var(--accent-magenta);
+      padding-left: 12px;
+    }
+    .hero h1 {
+      font-size: 4.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 1rem 0 1rem;
+      text-transform: uppercase;
+    }
+    .hero-highlight {
+      background: linear-gradient(120deg, var(--accent-gold) 0%, var(--accent-neon) 60%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .artist-name {
+      font-size: 1.2rem;
+      font-family: monospace;
+      color: var(--accent-magenta);
+      margin: 0.5rem 0;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      margin: 1.5rem 0;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .btn {
+      padding: 0.9rem 1.8rem;
+      font-family: 'Space Mono', monospace;
+      font-weight: bold;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .btn-primary {
+      background: var(--accent-neon);
+      color: #0a0a0f;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+    }
+    body.light .btn-primary { color: #1e1b2c; }
+    .btn-primary:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 8px 8px 0 var(--accent-magenta);
+    }
+    .btn-outline {
+      border: 2px solid var(--accent-magenta);
+      background: transparent;
+      color: var(--text-primary);
+    }
+    .btn-outline:hover {
+      background: var(--accent-magenta);
+      color: var(--bg-primary);
+    }
+
+    .hero-visual {
+      background: var(--card-bg);
+      border: var(--border-thick);
+      padding: 2rem;
+      aspect-ratio: 1/1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-visual i {
+      font-size: 5rem;
+      color: var(--accent-gold);
+      filter: drop-shadow(0 0 12px var(--accent-neon));
+      margin-bottom: 1rem;
+    }
+    .visual-caption {
+      font-family: monospace;
+      font-size: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    /* streaming platforms grid — major links */
+    .stream-section {
+      margin: 4rem 0;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-left: 6px solid var(--accent-magenta);
+      padding-left: 1.2rem;
+    }
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2rem;
+    }
+    .platform-card {
+      background: var(--bg-secondary);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 1.5rem;
+      text-align: center;
+      transition: var(--transition-fast);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .platform-card:hover {
+      border-color: var(--accent-neon);
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-neon);
+    }
+    .platform-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .platform-name {
+      font-weight: bold;
+      font-size: 1.2rem;
+      font-family: monospace;
+    }
+    .listen-now {
+      font-size: 0.7rem;
+      color: var(--accent-gold);
+      margin-top: 0.5rem;
+    }
+
+    /* lyrics / song story (about section reimagined) */
+    .song-story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin: 4rem 0;
+      background: var(--bg-secondary);
+      padding: 2rem;
+      border-left: 8px solid var(--accent-neon);
+    }
+    .story-text h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .story-text p {
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+    .lyric-snippet {
+      background: rgba(0,0,0,0.3);
+      padding: 1.5rem;
+      font-family: 'Space Mono', monospace;
+      border-top: 3px solid var(--accent-gold);
+    }
+    .lyric-snippet i {
+      color: var(--accent-gold);
+    }
+
+    /* music video / visual teaser */
+    .visual-teaser {
+      background: var(--card-bg);
+      padding: 2rem;
+      text-align: center;
+      margin: 2rem 0;
+      border: 1px dashed var(--accent-magenta);
+    }
+    .teaser-btn {
+      background: none;
+      border: 2px solid var(--accent-neon);
+      padding: 0.8rem 2rem;
+      font-family: monospace;
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: 0.2s;
+    }
+    .teaser-btn:hover {
+      background: var(--accent-neon);
+      color: #0a0a0f;
+    }
+
+    /* contact / booking form */
+    .contact-section {
+      background: var(--bg-secondary);
+      padding: 3rem 2rem;
+      margin: 3rem 0 4rem;
+      border-top: 6px solid var(--accent-gold);
+    }
+    .contact-flex {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .contact-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .contact-detail {
+      margin: 1.2rem 0;
+      font-family: monospace;
+    }
+    .contact-detail i {
+      width: 30px;
+      color: var(--accent-neon);
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 1rem;
+      background: var(--bg-primary);
+      border: 2px solid var(--text-secondary);
+      color: var(--text-primary);
+      font-family: 'Space Grotesk', monospace;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--accent-magenta);
+      outline: none;
+    }
+    button[type="submit"] {
+      background: var(--accent-neon);
+      border: none;
+      padding: 1rem;
+      font-weight: bold;
+      font-family: monospace;
+      width: 100%;
+      cursor: pointer;
+      color: #0a0a0f;
+    }
+    body.light button[type="submit"] { color: #1e1b2c; }
+    button[type="submit"]:hover {
+      background: var(--accent-magenta);
+      letter-spacing: 1px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--text-secondary);
+      font-family: monospace;
+      font-size: 0.8rem;
+    }
+    @media (max-width: 900px) {
+      .hero, .song-story, .contact-flex {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 { font-size: 2.8rem; }
+      .container { padding: 0 1rem; }
+    }
+    @keyframes glitchSkew {
+      0% { transform: skew(0deg); }
+      20% { transform: skew(2deg); }
+      40% { transform: skew(-2deg); }
+      100% { transform: skew(0deg); }
+    }
+    .hero h1:hover {
+      animation: glitchSkew 0.2s infinite;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div class="logo"><i class="fas fa-head-side-vr"></i> STREAM // HAYWISE</div>
+    <div class="nav">
+      <a href="#stream">STREAM</a>
+      <a href="#story">LYRICS</a>
+      <a href="#video">VIDEO</a>
+      <a href="#contact">BOOKING</a>
+    </div>
+    <button class="theme-toggle" id="themeToggleBtn"><i class="fas fa-bolt"></i> MOOD</button>
+  </header>
+
+  <main>
+    <!-- Hero – Music single focus -->
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">✦ OFFICIAL RELEASE 2026 ✦</div>
+        <h1>ECST <span class="hero-highlight">ACY</span></h1>
+        <div class="artist-name">Haywise Official · Afro-fusion Anthem</div>
+        <p>“ECSTACY, Haywise” — an electrifying blend of Yoruba vibes, dancehall energy, and late-night rhythm. Let the beat take over.</p>
+        <div class="btn-group">
+          <a href="#stream" class="btn btn-primary"><i class="fas fa-play-circle"></i> LISTEN NOW</a>
+          <a href="#contact" class="btn btn-outline"><i class="fas fa-calendar-alt"></i> BOOK HAYWISE</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <i class="fas fa-drumstick-bite"></i>
+        <i class="fas fa-music" style="font-size: 3rem; margin: 0.5rem;"></i>
+        <div class="visual-caption">"ECST ACY · HAYWISE" — feel the vibration</div>
+      </div>
+    </div>
+
+    <!-- STREAMING PLATFORMS: all major links (real demo links point to platforms) -->
+    <div id="stream" class="stream-section">
+      <div class="section-title"><span>🎧</span> STREAM "ECST ACY"</div>
+      <div class="platform-grid" id="platformGrid">
+        <!-- Each card includes a real platform link (simulated destination, but structure for actual links) -->
+        <a href="https://open.spotify.com/artist/2IwiPvxH6yY4yPVXJVrtdZ" target="_blank" class="platform-card" data-platform="spotify">
+          <div class="platform-icon"><i class="fab fa-spotify"></i></div>
+          <div class="platform-name">Spotify</div>
+          <div class="listen-now">Listen Now →</div>
+        </a>
+        <a href="https://music.apple.com/us/playlist/haywise-officials-2025-tour-set-list/pl.e353df25ed2f43cb9f25ef264cb9c608" target="_blank" class="platform-card" data-platform="apple">
+          <div class="platform-icon"><i class="fab fa-apple"></i></div>
+          <div class="platform-name">Apple Music</div>
+          <div class="listen-now">Stream Now →</div>
+        </a>
+        <a href="https://www.youtube.com/channel/UCFMFRtH-pMGQcHHon8k1_3Q" target="_blank" class="platform-card" data-platform="youtube">
+          <div class="platform-icon"><i class="fab fa-youtube"></i></div>
+          <div class="platform-name">YouTube Music</div>
+          <div class="listen-now">Watch / Listen →</div>
+        </a>
+        <a href="https://www.amazon.com/s?k=haywise+official+music&crid=1TOCQHRM9GBIB&sprefix=haywise+official+musi%2Caps%2C663&ref=nb_sb_noss" target="_blank" class="platform-card" data-platform="amazon">
+          <div class="platform-icon"><i class="fab fa-amazon"></i></div>
+          <div class="platform-name">Amazon Music</div>
+          <div class="listen-now">Play →</div>
+        </a>
+        <a href="https://soundcloud.com/search?q=haywise%20official" target="_blank" class="platform-card" data-platform="soundcloud">
+          <div class="platform-icon"><i class="fab fa-soundcloud"></i></div>
+          <div class="platform-name">SoundCloud</div>
+          <div class="listen-now">Preview →</div>
+        </a>
+        <a href="https://www.deezer.com/search/haywise%20official" target="_blank" class="platform-card" data-platform="deezer">
+          <div class="platform-icon"><i class="fab fa-deezer"></i></div>
+          <div class="platform-name">Deezer</div>
+          <div class="listen-now">Stream →</div>
+        </a>
+        <a href="https://tidal.com/artist/10588376" target="_blank" class="platform-card" data-platform="tidal">
+          <div class="platform-icon"><i class="fas fa-water"></i></div>
+          <div class="platform-name">Tidal</div>
+          <div class="listen-now">Hi-Fi Stream →</div>
+        </a>
+        <a href="https://music.youtube.com/search?q=haywise+offficial" target="_blank" class="platform-card" data-platform="ytmusic">
+          <div class="platform-icon"><i class="fab fa-youtube"></i></div>
+          <div class="platform-name">YouTube</div>
+          <div class="listen-now">Official Audio →</div>
+        </a>
+      </div>
+      <p style="text-align:center; font-size:0.8rem;">⬆️ Click any platform to stream "ECST ACY" — support the movement ⬆️</p>
+    </div>
+
+    <!-- Song Story & Lyric snippet (from the brief) -->
+    <div id="story" class="song-story">
+      <div class="story-text">
+        <h3><i class="fas fa-feather-alt"></i> THE VIBE</h3>
+        <p>"Ecstacy" is a euphoric, pulse-driving Afro-fusion anthem built for midnight escapes and transcendent dancefloor moments. Blending soulful Yoruba-infused melodies with hypnotic rhythms, the track captures the overwhelming rush of pure joy, emotional freedom, and unapologetic bliss. With intoxicating hooks and vibrant callouts to movement and release, it paints a picture of two souls floating in sound — lost in the ecstasy of the moment, where nothing exists but the beat and the feeling.</p>
+        <p style="margin-top: 1rem;">From smooth, rhythmic verses to infectious choruses, <strong>ECST ACY</strong> delivers a feel-good vibe that’s all about letting go, enjoying the moment, and dancing till sunrise.</p>
+      </div>
+      <div class="lyric-snippet">
+        <i class="fas fa-music"></i> <strong>LYRIC SNIPPET</strong><br>
+        “Hello what's your name(whats your name )
+        Gimme your number baby what you say 
+        (what you saying? )
+        I wanna be with you, No b fallacy (eeyee)
+        Oh baby duro Na,Maje n tete de (Gbemi trabaye) ”<br>
+        <span style="font-size:0.7rem; display:block; margin-top:8px;">#escstacy #HaywiseOfficial</span>
+      </div>
+    </div>
+
+    <!-- MUSIC VIDEO / VISUAL TEASER (interactive demo) -->
+    <div id="video" class="visual-teaser">
+      <i class="fas fa-video" style="font-size: 2.5rem; color: var(--accent-gold);"></i>
+      <h3 style="margin: 0.5rem 0;">Official Music Video (Teaser)</h3>
+      <p style="margin-bottom: 1rem;">Watch the visual story — coming soon, but get a glimpse of the energy.</p>
+      <button id="teaserBtn" class="teaser-btn"><i class="fab fa-youtube"></i> WATCH TEASER (demo)</button>
+      <div id="teaserMessage" style="margin-top: 1rem; font-size:0.8rem;"></div>
+    </div>
+
+    <!-- Booking / Contact Section – for shows and collabs -->
+    <div id="contact" class="contact-section">
+      <div class="contact-flex">
+        <div class="contact-info">
+          <h3>BOOK HAYWISE <i class="fas fa-hand-peace"></i></h3>
+          <p>For features, live shows, sync licensing, or just to say hi — drop a message.</p>
+          <div class="contact-detail"><i class="fas fa-envelope"></i> booking@haywiseofficial.com</div>
+          <div class="contact-detail"><i class="fab fa-instagram"></i> @haywise_off</div>
+          <div class="contact-detail"><i class="fab fa-tiktok"></i> @haywise.music</div>
+        </div>
+        <form id="bookingForm">
+          <div class="form-group">
+            <input type="text" placeholder="Your name / label" id="bookName" required>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Email address" id="bookEmail" required>
+          </div>
+          <div class="form-group">
+            <textarea rows="3" placeholder="Event / collab request / message" id="bookMsg"></textarea>
+          </div>
+          <button type="submit"><i class="fas fa-paper-plane"></i> SEND REQUEST</button>
+          <p style="font-size:0.7rem; margin-top: 10px;">* demo mode — inquiry logged in console</p>
+        </form>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <p>◈ ECST ACY / HAYWISE OFFICIAL — Stream everywhere. Different UI, same afro-fusion soul. ◈</p>
+    <div style="margin-top: 0.5rem;">
+      <i class="fab fa-spotify"></i> <i class="fab fa-apple"></i> <i class="fab fa-youtube"></i> <i class="fab fa-tiktok"></i> <i class="fab fa-instagram"></i>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // THEME TOGGLE: keep light/dark preference
+  const toggleBtn = document.getElementById('themeToggleBtn');
+  const body = document.body;
+  if (localStorage.getItem('theme') === 'light') body.classList.add('light');
+  toggleBtn.addEventListener('click', () => {
+    body.classList.toggle('light');
+    const isLight = body.classList.contains('light');
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    toggleBtn.innerHTML = isLight ? '<i class="fas fa-moon"></i> DARK MODE' : '<i class="fas fa-bolt"></i> MOOD';
+  });
+  if (body.classList.contains('light')) toggleBtn.innerHTML = '<i class="fas fa-moon"></i> DARK MODE';
+  else toggleBtn.innerHTML = '<i class="fas fa-bolt"></i> MOOD';
+
+  // TEASER BUTTON simulation
+  const teaserBtn = document.getElementById('teaserBtn');
+  const teaserMsgDiv = document.getElementById('teaserMessage');
+  teaserBtn.addEventListener('click', () => {
+    teaserMsgDiv.innerHTML = '🎬 “Ecst acy” official video teaser: feel the rhythm, neon lights, and dance! (Full version coming soon — stream audio now via platforms above) 🔥';
+    setTimeout(() => {
+      teaserMsgDiv.style.opacity = '1';
+    }, 10);
+  });
+
+  // BOOKING FORM handler
+  const bookingForm = document.getElementById('bookingForm');
+  if (bookingForm) {
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('bookName').value;
+      const email = document.getElementById('bookEmail').value;
+      const msg = document.getElementById('bookMsg').value;
+      if (!name || !email) {
+        alert('Please enter your name and email for booking inquiry.');
+        return;
+      }
+      console.table({ Artist: "Haywise (Sha Na)", Name: name, Contact: email, Message: msg });
+      alert(`🔥 Thanks ${name}! Your message has been sent to Haywise team. (demo mode — but we feel the vibe)`);
+      bookingForm.reset();
+    });
+  }
+
+  // Optional: add console log for platform clicks to track streaming engagement (demo)
+  const platformCards = document.querySelectorAll('.platform-card');
+  platformCards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      const platform = card.querySelector('.platform-name')?.innerText || 'music platform';
+      console.log(`[STREAM] User clicked ${platform} — redirecting to stream "Sha Na"`);
+    });
+  });
+
+  // dynamic mouse glitch for hero visual
+  const heroVisual = document.querySelector('.hero-visual');
+  if (heroVisual) {
+    heroVisual.addEventListener('mousemove', (e) => {
+      const rect = heroVisual.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      heroVisual.style.transform = `perspective(400px) rotateY(${x * 5}deg) rotateX(${y * -4}deg)`;
+    });
+    heroVisual.addEventListener('mouseleave', () => {
+      heroVisual.style.transform = 'perspective(400px) rotateY(0deg) rotateX(0deg)';
+    });
+  }
+</script>
+</body>
+</html>
